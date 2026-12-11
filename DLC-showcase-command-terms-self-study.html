@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IB command terms in Computer Science: self-study lesson</title>
+<style>
+:root{--navy:#172033;--navy2:#21304A;--cream:#F7F4EE;--ink:#172033;--body:#3F4A5C;--gold:#F5C542;--goldbg:#FCEFC4;--blue:#2F5FD0;--bluebg:#EAF0FB;--good:#1E8A57;--goodbg:#E3F4EA;--bad:#B3261E;--badbg:#FBE7E5;--line:#E2DED5}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--cream);color:var(--body);font-family:"Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.5}
+.app{display:flex;min-height:100vh;flex-wrap:wrap}
+nav{background:var(--navy);color:#fff;flex:1 1 230px;max-width:280px;padding:26px 20px;display:flex;flex-direction:column;gap:8px}
+nav h1{font-size:22px;line-height:1.2;margin:0 0 4px}
+nav .sub{color:#C9D3E3;font-size:15px;margin:0 0 14px}
+nav button{all:unset;cursor:pointer;display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;color:#C9D3E3;font-weight:600}
+nav button .n{width:30px;height:30px;border-radius:15px;border:2px solid #4A5D82;display:flex;align-items:center;justify-content:center;font-size:15px;flex:none}
+nav button.on{background:var(--navy2);color:#fff}
+nav button.on .n{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+nav button.done .n{background:#2E6B4F;border-color:#2E6B4F;color:#fff}
+nav button:focus-visible{outline:3px solid var(--gold)}
+main{flex:999 1 560px;min-width:0;padding:30px clamp(18px,4vw,48px) 48px;max-width:1040px}
+h2{color:var(--ink);font-size:clamp(26px,3.4vw,34px);margin:0 0 6px;line-height:1.15}
+h3{color:var(--ink);font-size:21px;margin:0}
+.lead{font-size:19px;margin:0 0 20px}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:1.5px;font-size:14px;margin:0 0 6px}
+.card{background:#fff;border-radius:16px;padding:20px 22px;border:2px solid var(--line)}
+.btn{font:inherit;font-weight:700;border:none;border-radius:12px;padding:12px 22px;cursor:pointer;background:var(--gold);color:var(--navy)}
+.btn.sec{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,.chip:focus-visible,.slot:focus-visible,.opt:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+/* Watch */
+.watch{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;align-items:start}
+.ladder{display:flex;flex-direction:column;gap:8px}
+.ladder div{padding:10px 14px;border-radius:12px;background:#fff;border:2px solid var(--line);font-weight:700;color:#8A93A3;transition:all .25s}
+.ladder div.past{color:var(--ink)}
+.ladder div.now{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.ladder small{display:block;font-weight:400;font-size:13px}
+.qbox{background:var(--navy);color:#fff;border-radius:14px;padding:16px 18px;font-size:19px}
+.qbox b{color:var(--gold)}
+.answer{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.answer p{margin:0}
+.mark{background:var(--goldbg);color:var(--ink);border-radius:6px;padding:1px 5px;font-weight:600}
+.move{background:var(--bluebg);border-radius:12px;padding:12px 16px;color:var(--ink);margin-top:14px}
+.dots{display:flex;gap:6px}
+.dots i{width:12px;height:12px;border-radius:6px;background:var(--line)}
+.dots i.on{background:var(--gold)}
+/* Do */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.chip{font:inherit;font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--blue);background:#fff;color:var(--blue);cursor:pointer}
+.chip.sel{background:var(--blue);color:#fff}
+.chip.used{opacity:.35}
+.slots{display:flex;flex-direction:column;gap:10px}
+.slot{font:inherit;text-align:left;display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;align-items:center;padding:12px 16px;border-radius:14px;border:2px dashed #B9C3D3;background:#fff;color:var(--body);cursor:pointer;width:100%}
+.slot .t{font-weight:700;color:#8A93A3}
+.slot.filled{border-style:solid;border-color:var(--navy)}
+.slot.filled .t{color:var(--ink)}
+.slot.ok{border-color:var(--good);background:var(--goodbg)}
+.slot.no{border-color:var(--bad);background:var(--badbg)}
+.fb{border-radius:12px;padding:14px 16px;margin-top:14px}
+.fb.ok{background:var(--goodbg);color:#0F5132}
+.fb.no{background:var(--badbg);color:#7A1C16}
+.fb.info{background:var(--bluebg);color:var(--ink)}
+/* Check */
+.q{display:flex;flex-direction:column;gap:10px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{font:inherit;text-align:left;padding:14px 16px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.opt.ok{border-color:var(--good);background:var(--goodbg)}
+.opt.no{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default}
+.progress{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:6px 0 18px}
+.progress i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+/* Results */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0}
+.stat{background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font-size:30px;color:var(--ink)}
+label{font-weight:700;color:var(--ink)}
+input[type=text]{font:inherit;padding:10px 14px;border-radius:10px;border:2px solid var(--line);width:min(320px,100%)}
+.teacher{background:var(--navy);color:#C9D3E3;border-radius:16px;padding:20px 22px;margin-top:26px}
+.teacher h3{color:var(--gold)}
+.teacher a{color:var(--gold)}
+[hidden]{display:none!important}
+@media (max-width:760px){.watch{grid-template-columns:1fr}.ladder{flex-direction:row;flex-wrap:wrap}.ladder small{display:none}.slot{grid-template-columns:1fr}.opts{grid-template-columns:1fr}nav{max-width:none}}
+@media print{nav,.noprint,.teacher{display:none!important} main{max-width:none;padding:0} body{background:#fff} .stat,.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="app">
+<nav aria-label="Lesson steps">
+  <h1>Command terms in Computer Science</h1>
+  <p class="sub">Self-study lesson · IB DP Computer Science · about 15 minutes</p>
+  <button data-go="watch" class="on"><span class="n">1</span>Watch</button>
+  <button data-go="do"><span class="n">2</span>Do</button>
+  <button data-go="check"><span class="n">3</span>Check</button>
+  <button data-go="results"><span class="n">4</span>Results</button>
+</nav>
+
+<main>
+
+<!-- WATCH -->
+<section id="watch">
+  <p class="eyebrow">STEP 1 · WATCH</p>
+  <h2>What is the question really asking?</h2>
+  <p class="lead">One topic, sorting algorithms, and five command terms. Watch how the answer changes as the command term asks for more. The new skill in each answer is highlighted.</p>
+  <div class="watch">
+    <div class="ladder" id="ladder" aria-label="Command terms in this example"></div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><span id="wNo" style="color:var(--blue);font-weight:700"></span><span class="dots" id="wDots"></span></div>
+      <div class="qbox" id="wQ" style="margin-top:10px"></div>
+      <div class="answer" id="wA"></div>
+      <div class="move" id="wMove"></div>
+      <div class="row noprint" style="margin-top:16px">
+        <button class="btn sec" id="wBack">Back</button>
+        <button class="btn" id="wNext">Next</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DO -->
+<section id="do" hidden>
+  <p class="eyebrow">STEP 2 · DO</p>
+  <h2>Which command term was each answer written for?</h2>
+  <p class="lead">Each answer below is about searching algorithms. Tap a command term, then tap the answer it was written for. When all six are placed, press <b>Check my matches</b>.</p>
+  <div class="chips" id="chips"></div>
+  <div class="slots" id="slots"></div>
+  <div class="row noprint" style="margin-top:16px">
+    <button class="btn" id="doCheck" disabled>Check my matches</button>
+    <button class="btn sec" id="doHint">Give me a hint</button>
+    <button class="btn sec" id="doReveal" hidden>Show the answers</button>
+    <button class="btn sec" id="doNext" hidden>Next: check your understanding</button>
+  </div>
+  <div id="doFb"></div>
+</section>
+
+<!-- CHECK -->
+<section id="check" hidden>
+  <p class="eyebrow">STEP 3 · CHECK</p>
+  <h2>Exam-style scenarios</h2>
+  <p class="lead">Five questions. You’ll see an explanation after each answer.</p>
+  <div class="progress" aria-hidden="true"><i id="qBar"></i></div>
+  <div class="card q">
+    <p id="qNo" style="color:var(--blue);font-weight:700;margin:0"></p>
+    <h3 id="qText"></h3>
+    <div class="opts" id="qOpts"></div>
+    <div id="qFb"></div>
+    <div class="row noprint"><button class="btn" id="qNext" hidden>Next question</button></div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results" hidden>
+  <p class="eyebrow">STEP 4 · RESULTS</p>
+  <h2>Your results</h2>
+  <p class="lead">Save this page as a PDF and hand it in, so your teacher can see how you got on.</p>
+  <div class="row noprint" style="margin-bottom:10px"><label for="nm">Your name</label><input type="text" id="nm" maxlength="40" autocomplete="off"></div>
+  <p id="rName" style="font-weight:700;color:var(--ink);margin:0"></p>
+  <p id="rDate" style="margin:0 0 4px"></p>
+  <div class="stats">
+    <div class="stat"><b id="rQuiz"></b>Quiz score</div>
+    <div class="stat"><b id="rLab"></b>Matches right first time</div>
+    <div class="stat"><b id="rHints"></b>Hints used</div>
+    <div class="stat"><b id="rRev"></b>Answers revealed</div>
+  </div>
+  <div class="card"><h3>What to review</h3><ul id="rReview" style="margin:8px 0 0;padding-left:22px"></ul></div>
+  <div class="row noprint" style="margin-top:18px">
+    <button class="btn" id="print">Save as PDF</button>
+    <button class="btn sec" id="restart">Start again</button>
+  </div>
+  <div class="teacher">
+    <h3>For teachers: how this was made</h3>
+    <p style="margin:8px 0 0">This lesson was made with Claude (claude.ai) in a single conversation, with no coding. It is one HTML file that runs in any browser, with no logins and no student data collected. You could make one like it for your subject from your own slides or textbook pages. The meanings here are summaries: always use your subject guide’s glossary of command terms with students. Try more activities at <a href="https://perpglo84.github.io/cs-classroom-resources/">perpglo84.github.io/cs-classroom-resources</a>.</p>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+/* ---------- WATCH: one topic, five command terms ---------- */
+const STEPS = [
+ {t:"State", hint:"short, specific answer",
+  q:"<b>State</b> the worst-case time complexity of a bubble sort.",
+  a:["<span class='mark'>O(n²)</span>"],
+  m:"<b>The move:</b> give the short, specific answer. No working or explanation is needed, so writing more earns nothing extra."},
+ {t:"Describe", hint:"detailed account",
+  q:"<b>Describe</b> how a bubble sort puts a list into ascending order.",
+  a:["<span class='mark'>It passes through the list, comparing each pair of adjacent items and swapping them if they are in the wrong order. After each pass, the largest unsorted item has moved to its final position at the end. The passes repeat until a pass makes no swaps.</span>"],
+  m:"<b>The move:</b> give a detailed account of <i>what</i> happens, step by step. You don’t need to say why it works."},
+ {t:"Explain", hint:"reasons: why or how",
+  q:"<b>Explain</b> why a bubble sort with a “swapped” flag can finish after one pass on a list that is already sorted.",
+  a:["The algorithm sets a flag whenever it swaps two items.",
+     "<span class='mark'>On a sorted list no pair is out of order, <u>so</u> no swaps happen in the first pass and the flag is never set. <u>Because</u> the flag is still false at the end of the pass, the algorithm stops. <u>This means</u> its best case is O(n) rather than O(n²).</span>"],
+  m:"<b>The move:</b> give reasons or causes. Connectives such as <i>because</i>, <i>so</i> and <i>this means</i> show you are explaining, not just describing."},
+ {t:"Compare and contrast", hint:"similarities and differences",
+  q:"<b>Compare and contrast</b> bubble sort and selection sort.",
+  a:["<span class='mark'><u>Both</u> are in-place comparison sorts with a worst-case time complexity of O(n²).</span>",
+     "<span class='mark'><u>However</u>, selection sort makes at most n − 1 swaps, <u>whereas</u> bubble sort may swap after almost every comparison. Bubble sort with a flag can stop early on sorted data, <u>whereas</u> selection sort always makes the same number of comparisons.</span>"],
+  m:"<b>The move:</b> give similarities <i>and</i> differences, referring to <i>both</i> algorithms throughout. Two separate descriptions don’t answer the question."},
+ {t:"Evaluate", hint:"strengths, limitations, judgement",
+  q:"<b>Evaluate</b> the use of a bubble sort to sort 10,000 product prices.",
+  a:["<span class='mark'><u>A strength is</u> that</span> bubble sort is simple to implement and sorts in place, so it needs very little extra memory.",
+     "<span class='mark'><u>However, a limitation is</u> that</span> its worst case is O(n²): for 10,000 items that is almost 50 million comparisons.",
+     "<span class='mark'><u>Overall</u>, bubble sort is unsuitable here unless the prices are already nearly sorted; a more efficient algorithm such as merge sort would be a better choice.</span>"],
+  m:"<b>The move:</b> weigh up strengths <i>and</i> limitations, then make an appraisal. The final judgement is what turns a list of points into an evaluation."}
+];
+let w = 0;
+function renderWatch(){
+  const s = STEPS[w];
+  $("ladder").innerHTML = STEPS.map((x, i) => `<div class="${i === w ? "now" : i < w ? "past" : ""}">${x.t}<small>${x.hint}</small></div>`).join("");
+  $("wDots").innerHTML = STEPS.map((_, i) => `<i class="${i <= w ? "on" : ""}"></i>`).join("");
+  $("wNo").textContent = `Command term ${w + 1} of ${STEPS.length}`;
+  $("wQ").innerHTML = s.q;
+  $("wA").innerHTML = `<p style="font-weight:700;color:var(--ink)">Model answer</p>` + s.a.map(p => `<p>${p}</p>`).join("");
+  $("wMove").innerHTML = s.m;
+  $("wBack").disabled = w === 0;
+  $("wNext").textContent = w === STEPS.length - 1 ? "Now try it yourself" : "Next command term";
+}
+$("wBack").onclick = () => { if (w > 0) { w--; renderWatch(); } };
+$("wNext").onclick = () => { if (w < STEPS.length - 1) { w++; renderWatch(); } else { done.add("watch"); go("do"); } };
+
+/* ---------- Navigation ---------- */
+const sections = ["watch","do","check","results"];
+const done = new Set();
+function go(id){
+  sections.forEach(s => $(s).hidden = s !== id);
+  document.querySelectorAll("nav button").forEach(b => {
+    b.classList.toggle("on", b.dataset.go === id);
+    b.classList.toggle("done", done.has(b.dataset.go) && b.dataset.go !== id);
+  });
+  if (id === "results") showResults();
+  window.scrollTo(0,0);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
+
+/* ---------- DO: matching ---------- */
+const TERMS = [
+ {k:"state", t:"State", d:"“O(log n).”",
+  clue:"A very short answer with no working is what “state” asks for."},
+ {k:"define", t:"Define", d:"“An algorithm is a finite sequence of well-defined instructions for solving a problem.”",
+  clue:"This gives the precise meaning of a single term."},
+ {k:"describe", t:"Describe", d:"“A linear search checks each item in turn, starting from the first, until it finds the target or reaches the end of the list.”",
+  clue:"This gives a detailed account of what happens, but no reasons."},
+ {k:"explain", t:"Explain", d:"“A binary search needs sorted data because it compares the target with the middle item to decide which half to discard. If the data were unsorted, the discarded half might contain the target.”",
+  clue:"Look for “because”: this answer gives the reason why."},
+ {k:"cc", t:"Compare and contrast", d:"“Both linear and binary search find a target in a list. However, binary search needs sorted data, whereas linear search works on unsorted data, and binary search is O(log n) whereas linear search is O(n).”",
+  clue:"This gives a similarity and differences, referring to both searches throughout."},
+ {k:"evaluate", t:"Evaluate", d:"“Binary search is much faster on large sorted lists. However, sorting the data first takes time, so for a small list searched only once a linear search may be better. Overall, binary search suits large datasets that are searched often.”",
+  clue:"This weighs a strength against a limitation and ends with a judgement."}
+];
+const chipOrder = ["evaluate","describe","state","cc","define","explain"];
+const slotOrder = ["define","explain","state","evaluate","describe","cc"];
+let selected = null, placed = {}, firstTry = null, checked = false, hints = 0, reveals = 0, attempts = 0;
+const T = k => TERMS.find(x => x.k === k);
+
+function buildDo(){
+  $("chips").innerHTML = chipOrder.map(k => `<button class="chip" data-k="${k}">${T(k).t}</button>`).join("");
+  $("slots").innerHTML = slotOrder.map((k, i) =>
+    `<button class="slot" data-k="${k}" aria-label="Answer ${i + 1}: ${T(k).d}"><span class="t">Tap to place a term</span><span>${T(k).d}</span></button>`).join("");
+  document.querySelectorAll(".chip").forEach(c => c.onclick = () => {
+    if (checked && allRight()) return;
+    selected = selected === c.dataset.k ? null : c.dataset.k;
+    document.querySelectorAll(".chip").forEach(x => x.classList.toggle("sel", x.dataset.k === selected));
+  });
+  document.querySelectorAll(".slot").forEach(s => s.onclick = () => placeAt(s.dataset.k));
+}
+function placeAt(slot){
+  if (checked && allRight()) return;
+  if (!selected){ fb("info","Tap a command term first, then tap the answer it was written for."); return; }
+  for (const s in placed) if (placed[s] === selected) delete placed[s];
+  placed[slot] = selected; selected = null; checked = false;
+  $("doFb").innerHTML = "";
+  renderDo();
+}
+function renderDo(){
+  const used = new Set(Object.values(placed));
+  document.querySelectorAll(".chip").forEach(c => { c.classList.toggle("used", used.has(c.dataset.k)); c.classList.remove("sel"); });
+  document.querySelectorAll(".slot").forEach(s => {
+    const k = s.dataset.k, lab = placed[k];
+    s.querySelector(".t").textContent = lab ? T(lab).t : "Tap to place a term";
+    s.classList.toggle("filled", !!lab);
+    s.classList.remove("ok","no");
+    if (checked && lab) s.classList.add(lab === k ? "ok" : "no");
+  });
+  $("doCheck").disabled = Object.keys(placed).length < TERMS.length;
+}
+function allRight(){ return TERMS.every(t => placed[t.k] === t.k); }
+function fb(type, html){ $("doFb").innerHTML = `<div class="fb ${type}">${html}</div>`; }
+
+$("doCheck").onclick = () => {
+  checked = true; attempts++;
+  if (firstTry === null) firstTry = TERMS.filter(t => placed[t.k] === t.k).length;
+  renderDo();
+  const wrong = slotOrder.filter(k => placed[k] !== k);
+  if (!wrong.length){ fb("ok","<b>All six correct.</b> You can tell what each command term is asking for from the answer it needs."); finishDo(); return; }
+  const tips = wrong.map(k => `<li><b>${T(placed[k]).t}</b> doesn’t fit the answer ${T(k).d.slice(0,40)}…” ${T(k).clue}</li>`).join("");
+  fb("no", `<b>${TERMS.length - wrong.length} of ${TERMS.length} correct.</b> The red matches need moving:<ul style="margin:6px 0 0;padding-left:20px">${tips}</ul>`);
+  if (attempts >= 2) $("doReveal").hidden = false;
+};
+$("doHint").onclick = () => {
+  const k = slotOrder.find(k => placed[k] !== k);
+  if (!k) return;
+  hints++;
+  fb("info", `<b>Hint:</b> look at the answer ${T(k).d.slice(0,40)}…” ${T(k).clue}`);
+};
+$("doReveal").onclick = () => {
+  reveals += slotOrder.filter(k => placed[k] !== k).length;
+  TERMS.forEach(t => placed[t.k] = t.k);
+  checked = true; renderDo();
+  fb("info","<b>Here are the correct matches.</b> Read each one carefully, then move on to the scenarios.");
+  finishDo();
+};
+function finishDo(){
+  $("doCheck").hidden = true; $("doHint").hidden = true; $("doReveal").hidden = true;
+  $("doNext").hidden = false; $("doNext").focus();
+  done.add("do");
+}
+$("doNext").onclick = () => go("check");
+
+/* ---------- CHECK ---------- */
+const QUIZ = [
+ {q:"“Explain why a binary search is more efficient than a linear search on a large sorted list.” A student writes: “Binary search is faster.” What is missing?",
+  o:["The time complexity of linear search","The reason why: each comparison halves the part of the list still to search","A diagram of the list","A definition of an algorithm"], a:1, topic:"Explain: give the reason why or how",
+  e:"“Explain” needs the reason. Binary search discards half of the remaining items with each comparison, so it needs far fewer comparisons than checking every item."},
+ {q:"Which answer best fits “State the purpose of the arithmetic logic unit (ALU)”?",
+  o:["It performs arithmetic and logical operations.","A paragraph on the whole fetch–decode–execute cycle","It is one of the most important parts of the CPU.","A comparison of the ALU and the control unit"], a:0, topic:"State: a short, specific answer",
+  e:"“State” asks for a short, specific answer. Extra context won’t earn extra marks, and “important” doesn’t say what it does."},
+ {q:"Which answer best fits “Compare and contrast RAM and ROM”?",
+  o:["RAM stores programs in use. ROM stores the boot program.","RAM is faster.","Both are primary memory. However, RAM is volatile whereas ROM is non-volatile, and RAM can be written to during normal use whereas ROM is read-only.","ROM is non-volatile."], a:2, topic:"Compare and contrast: link both items throughout",
+  e:"Only this answer gives a similarity and differences that refer to both types of memory, using “both”, “however” and “whereas”."},
+ {q:"A student is answering “Evaluate the use of cloud storage for a school’s files.” Which sentence turns their answer into an evaluation?",
+  o:["Cloud storage keeps files on remote servers.","Examples of cloud storage include online drives.","Overall, cloud storage suits the school if it has a reliable internet connection, because staff can reach files from anywhere.","Cloud storage was first widely used in the 2000s."], a:2, topic:"Evaluate: finish with a supported judgement",
+  e:"An evaluation weighs strengths and limitations and ends with a supported judgement. The other options only describe."},
+ {q:"Which answer best fits “Define abstraction”?",
+  o:["Breaking a problem down into smaller parts","Removing unnecessary detail to focus on the features that matter for solving a problem","Finding similarities between problems","A step-by-step set of instructions"], a:1, topic:"Define: give the precise meaning",
+  e:"The other options define decomposition, pattern recognition and an algorithm. A definition must give the precise meaning of the term asked for."}
+];
+let qi = 0, qScore = 0, qMissed = [];
+function renderQ(){
+  const q = QUIZ[qi];
+  $("qNo").textContent = `Question ${qi + 1} of ${QUIZ.length}`;
+  $("qText").textContent = q.q;
+  $("qBar").style.width = (qi / QUIZ.length * 100) + "%";
+  $("qOpts").innerHTML = q.o.map((t, i) => `<button class="opt" data-i="${i}">${t}</button>`).join("");
+  $("qFb").innerHTML = ""; $("qNext").hidden = true;
+  document.querySelectorAll(".opt").forEach(b => b.onclick = () => answer(+b.dataset.i));
+}
+function answer(i){
+  const q = QUIZ[qi], right = i === q.a;
+  if (right) qScore++; else qMissed.push(q.topic);
+  document.querySelectorAll(".opt").forEach(b => {
+    b.disabled = true; const n = +b.dataset.i;
+    if (n === q.a) b.classList.add("ok"); else if (n === i) b.classList.add("no");
+  });
+  $("qFb").innerHTML = `<div class="fb ${right ? "ok" : "no"}"><b>${right ? "Correct." : "Not quite."}</b> ${q.e}</div>`;
+  $("qBar").style.width = ((qi + 1) / QUIZ.length * 100) + "%";
+  $("qNext").textContent = qi === QUIZ.length - 1 ? "See my results" : "Next question";
+  $("qNext").hidden = false; $("qNext").focus();
+}
+$("qNext").onclick = () => { qi++; if (qi < QUIZ.length) renderQ(); else { done.add("check"); go("results"); } };
+
+/* ---------- RESULTS ---------- */
+function showResults(){
+  const quizDone = done.has("check"), doDone = done.has("do");
+  $("rQuiz").textContent = quizDone ? `${qScore}/${QUIZ.length}` : "Not done";
+  $("rLab").textContent = doDone ? `${firstTry}/${TERMS.length}` : "Not done";
+  $("rHints").textContent = hints;
+  $("rRev").textContent = reveals;
+  $("rDate").textContent = "Completed " + new Date().toLocaleDateString("en-GB", {day:"numeric", month:"long", year:"numeric"});
+  const items = [...qMissed];
+  if (doDone && firstTry < TERMS.length) items.push("The meaning of each command term: go back through Step 1 and the matching task");
+  $("rReview").innerHTML = !quizDone || !doDone
+    ? "<li>Finish every step to see what to review.</li>"
+    : items.length ? items.map(t => `<li>${t}</li>`).join("") : "<li>Nothing: you got everything right first time. Excellent work!</li>";
+  updateName();
+}
+function updateName(){ const n = $("nm").value.trim(); $("rName").textContent = n ? "Name: " + n : ""; }
+$("nm").oninput = updateName;
+$("print").onclick = () => window.print();
+$("restart").onclick = () => {
+  w = 0; renderWatch();
+  selected = null; placed = {}; firstTry = null; checked = false; hints = 0; reveals = 0; attempts = 0;
+  $("doCheck").hidden = false; $("doHint").hidden = false; $("doReveal").hidden = true; $("doNext").hidden = true; $("doFb").innerHTML = "";
+  buildDo(); renderDo();
+  qi = 0; qScore = 0; qMissed = []; renderQ();
+  done.clear(); go("watch");
+};
+
+renderWatch(); buildDo(); renderDo(); renderQ();
+</script>
+</body>
+</html>

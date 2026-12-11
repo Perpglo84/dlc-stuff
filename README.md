@@ -9,7 +9,7 @@ Live site: https://perpglo84.github.io/dlc-stuff/
 | File | What it is |
 |---|---|
 | `index.html` | Landing page for staff, linking to everything below |
-| `DLC-staff-challenge-ai-myth-or-fact.html` | "AI in the classroom: myth or fact?" – a 2-minute, one-player challenge on using AI to make teaching resources |
+| `DLC-showcase-command-terms-self-study.html` | Showcase self-study lesson on command terms in IB DP Computer Science (Watch, Do, Check, Results) for staff to try as a student |
 
 Student-facing activities live in a separate site: https://perpglo84.github.io/cs-classroom-resources/
 
