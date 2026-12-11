@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI in the classroom: myth or fact? | Staff challenge</title>
+<style>
+:root{--bg:#172033;--panel:#21304A;--line:#33466B;--ink:#FFFFFF;--soft:#C9D3E3;--gold:#F5C542;--blue:#6E95F0;--good:#3FBF7F;--bad:#F07167}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 20px 40px;display:flex;flex-direction:column;gap:22px;min-height:100vh}
+.eyebrow{color:var(--gold);font-weight:700;letter-spacing:2px;font-size:14px;margin:0}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:6px 0 0}
+h2{font-size:clamp(24px,4vw,34px);line-height:1.2;margin:0}
+p{font-size:clamp(17px,2.2vw,20px);line-height:1.5;margin:0;color:var(--soft)}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,36px);display:flex;flex-direction:column;gap:18px}
+button{font:inherit;cursor:pointer;border:none;border-radius:16px;font-weight:700}
+button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.big{background:var(--gold);color:#172033;font-size:22px;padding:16px 30px;align-self:flex-start}
+.ghost{background:transparent;color:var(--soft);border:2px solid var(--line);font-size:16px;padding:10px 18px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.choice{font-size:clamp(22px,4vw,30px);padding:22px;color:#172033}
+.choice.myth{background:#F7B2AC}.choice.fact{background:#A8D8F0}
+.choice:disabled{cursor:default;opacity:.45}
+.choice.picked{opacity:1;outline:4px solid var(--ink);outline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.score{font-size:20px;font-weight:700}
+.score b{color:var(--gold);font-size:28px}
+.bar{height:10px;background:var(--panel);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.statement{font-size:clamp(24px,4.4vw,36px);color:var(--ink);font-weight:700;line-height:1.25}
+.feedback{border-radius:16px;padding:18px 20px;display:none;flex-direction:column;gap:8px}
+.feedback.show{display:flex}
+.feedback.right{background:#173A2E;border:2px solid var(--good)}
+.feedback.wrong{background:#43212A;border:2px solid var(--bad)}
+.feedback strong{font-size:22px}
+.feedback.right strong{color:var(--good)}.feedback.wrong strong{color:var(--bad)}
+.feedback p{color:var(--ink)}
+.prompt{background:#121A2A;border:2px dashed var(--line);border-radius:14px;padding:16px 18px;font-family:Consolas,"Courier New",monospace;font-size:15px;line-height:1.5;color:var(--soft);white-space:pre-wrap}
+a{color:var(--gold)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+[hidden]{display:none!important}
+@media (max-width:520px){.choices{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+
+<section id="start" class="card" aria-labelledby="t1">
+  <p class="eyebrow">STAFF CHALLENGE · 2 MINUTES</p>
+  <h1 id="t1">AI in the classroom: myth or fact?</h1>
+  <p>Eight statements about using AI to make teaching resources. Decide whether each one is a myth or a fact. Every answer explains itself, just like the activities I make for students.</p>
+  <button class="big" id="go">Start</button>
+</section>
+
+<section id="game" class="card" hidden aria-live="polite">
+  <div class="top">
+    <p class="score">Question <span id="qn">1</span> of <span id="qt">8</span></p>
+    <p class="score">Score: <b id="sc">0</b></p>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+  <p class="statement" id="st"></p>
+  <div class="choices">
+    <button class="choice myth" id="bm">Myth</button>
+    <button class="choice fact" id="bf">Fact</button>
+  </div>
+  <div class="feedback" id="fb"><strong id="fbh"></strong><p id="fbt"></p></div>
+  <div class="row">
+    <button class="big" id="next" hidden>Next</button>
+    <button class="ghost" id="restart1">Restart</button>
+  </div>
+</section>
+
+<section id="end" class="card" hidden aria-labelledby="t2">
+  <p class="eyebrow">YOUR RESULT</p>
+  <h2 id="t2"><span id="final"></span></h2>
+  <p id="verdict"></p>
+  <h2 style="margin-top:8px">How this game was made</h2>
+  <p>No coding. I described what I wanted to Claude (claude.ai) in plain English, played it, asked for a few changes, then checked every answer. It took minutes, not hours. This is the kind of prompt I used:</p>
+  <div class="prompt">Build me a one-player "myth or fact?" quiz as one self-contained HTML file. Topic: using AI to make teaching resources, for teachers. 8 statements. After each answer, show whether it was right and a one-sentence explanation. Keep score, include a restart button, use big buttons and British English, and end with a results screen.</div>
+  <p>You could make one for your subject: a starter or plenary for the board, or a self-study lesson for cover or catch-up. See the attached guide, or try my activities at <a href="https://perpglo84.github.io/cs-classroom-resources/">perpglo84.github.io/cs-classroom-resources</a>.</p>
+  <p><b style="color:var(--ink)">Want help?</b> Send me a topic and I’ll help you build one. Nikki</p>
+  <button class="big" id="again">Play again</button>
+</section>
+
+</main>
+<script>
+const Q = [
+  {s:"You need to know how to code to make an interactive activity with AI.", a:"myth",
+   e:"You describe what you want in plain English. The AI writes the code, and you play it and ask for changes."},
+  {s:"AI can make mistakes, even when it sounds completely confident.", a:"fact",
+   e:"AI tools can state wrong answers with total confidence, so you check every answer before students see it."},
+  {s:"It’s fine to paste student names and grades into a chatbot to save time.", a:"myth",
+   e:"Never upload identifiable student information, grades or student work. Use fictional names in anything you make."},
+  {s:"AI works best when you give it your own teaching materials to work from.", a:"fact",
+   e:"Attaching your slides or notes keeps the activity matched to your teaching and makes errors easier to spot."},
+  {s:"If an AI-made quiz looks right, the answers must be right.", a:"myth",
+   e:"Looking right isn’t being right. Play it yourself and check the answers, scoring and feedback before sharing."},
+  {s:"You can change an activity by asking, for example ‘make the text bigger’.", a:"fact",
+   e:"That’s how I refine mine: play it, then ask for changes in everyday language until it’s right."},
+  {s:"You need a paid account to make teaching resources with Claude.", a:"myth",
+   e:"A free account works, although usage limits apply. Use it for non-personal, non-confidential content only."},
+  {s:"Students should be told when AI has helped create a resource.", a:"fact",
+   e:"Being open about AI use models good practice, and you still own and check what goes in front of students."}
+];
+const $ = id => document.getElementById(id);
+let i = 0, score = 0, answered = false;
+
+function show(id){ ["start","game","end"].forEach(s => $(s).hidden = (s !== id)); }
+
+function start(){
+  i = 0; score = 0; show("game"); $("qt").textContent = Q.length; render(); $("bm").focus();
+}
+function render(){
+  answered = false;
+  $("qn").textContent = i + 1; $("sc").textContent = score;
+  $("bar").style.width = (i / Q.length * 100) + "%";
+  $("st").textContent = Q[i].s;
+  ["bm","bf"].forEach(b => { $(b).disabled = false; $(b).classList.remove("picked"); });
+  $("fb").className = "feedback"; $("next").hidden = true;
+}
+function pick(choice){
+  if (answered) return; answered = true;
+  const right = choice === Q[i].a;
+  if (right) score++;
+  $("sc").textContent = score;
+  $("bm").disabled = $("bf").disabled = true;
+  $(choice === "myth" ? "bm" : "bf").classList.add("picked");
+  $("fb").className = "feedback show " + (right ? "right" : "wrong");
+  $("fbh").textContent = (right ? "Correct: it’s a " : "Not quite: it’s a ") + Q[i].a + ".";
+  $("fbt").textContent = Q[i].e;
+  $("bar").style.width = ((i + 1) / Q.length * 100) + "%";
+  $("next").textContent = i === Q.length - 1 ? "See my result" : "Next";
+  $("next").hidden = false; $("next").focus();
+}
+function next(){
+  i++;
+  if (i < Q.length) { render(); $("bm").focus(); return; }
+  $("final").textContent = "You scored " + score + " out of " + Q.length;
+  $("verdict").textContent = score === Q.length ? "Perfect score. You’re ready to build your own."
+    : score >= 6 ? "Great instincts. You’re ready to try making one."
+    : "Good start. The explanations are the point, so play again and see how they help.";
+  show("end"); $("t2").focus();
+}
+$("go").onclick = start; $("again").onclick = start; $("restart1").onclick = start;
+$("bm").onclick = () => pick("myth"); $("bf").onclick = () => pick("fact");
+$("next").onclick = next;
+$("t2").tabIndex = -1;
+</script>
+</body>
+</html>
